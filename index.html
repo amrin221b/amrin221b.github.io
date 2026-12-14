@@ -91,26 +91,17 @@ aside {
 
     background-color: var(--mantle);
 }
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 45%;
-    height: 100vh;
+  main {
+    background:
+        linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.6)),
+        url("back2.jpg") center / cover no-repeat;
+  }
 
+  :root[data-theme="dark"] main {
     background-image:
-        linear-gradient(to right, white, transparent 80%),
+        linear-gradient(rgba(41, 44, 60, 0.75), rgba(41, 44, 60, 0.75)),
         url("back2.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    opacity: 0.4;
-    z-index: -1;
-    pointer-events: none;
-}
+  }
 </style>
 </head>
 <body>
