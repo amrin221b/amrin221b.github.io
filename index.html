@@ -68,6 +68,29 @@
   }
   @media (max-width:850px) { aside { background-size:cover; } }
   @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
+  /* Light mode background */
+aside {
+    background:
+        linear-gradient(
+            rgba(230, 219, 209, 0.85),
+            rgba(230, 219, 209, 0.85)
+        ),
+        url("background.jpg") center / cover no-repeat;
+
+    background-color: var(--mantle);
+}
+
+/* Dark mode background */
+:root[data-theme="dark"] aside {
+    background:
+        linear-gradient(
+            rgba(41, 44, 60, 0.85),
+            rgba(41, 44, 60, 0.85)
+        ),
+        url("background.jpg") center / cover no-repeat;
+
+    background-color: var(--mantle);
+}
 </style>
 </head>
 <body>
