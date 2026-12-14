@@ -1,671 +1,243 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Amrin Akter | PhD Student</title>
-
-<meta name="description" content="Amrin Akter, PhD student in explainable AI for medical imaging at GIPSA-Lab, Grenoble INP – UGA, France.">
-
-<meta name="author" content="Amrin Akter">
-
+<title>Amrin Akter</title>
+<meta name="description" content="Amrin Akter, PhD student in explainable AI for medical imaging at GIPSA-Lab, Grenoble.">
 <style>
-  :root {
-    --ink: #575279;
-    --muted: #6a6588;
-    --bg: #eee6dd;
-    --card: #f5f0ea;
-    --mantle: #e6dbd1;
-    --line: #d1c9c2;
-    --blue: #166785;
-    --rose: #a45b70;
-    --coral: #b65f49;
-    --sage: #6e9a8d;
+  :root { --ink:#575279; --muted:#6a6588; --bg:#eee6dd; --card:#f5f0ea; --mantle:#e6dbd1; --line:#d1c9c2;
+          --blue:#1a7da4; --rose:#ba7184; --coral:#dd7f67; --sage:#6e9a8d; --onblue:#fff; }
+  :root[data-theme="dark"] { --ink:#c6ceef; --muted:#b5bddc; --bg:#303446; --card:#393d52; --mantle:#292c3c;
+          --line:#51566c; --blue:#11b7c5; --onblue:#232634; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--ink); border-top:8px solid var(--blue);
+         font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; transition:background .3s,color .3s; }
+  .layout { display:grid; grid-template-columns:330px minmax(0,1fr); max-width:1800px; margin:0 auto; }
+  aside { position:sticky; top:0; align-self:start; height:100vh; overflow-y:auto; padding:32px 26px;
+          background:var(--mantle) url("background.jpg") bottom center / cover no-repeat; text-align:center; }
+  aside img { width:180px; height:180px; border-radius:50%; object-fit:cover; border:6px solid var(--card); }
+  h1 { margin:8px 0 0; font-size:2rem; line-height:1.2; color:var(--rose); }
+  .role { font-size:.95rem; }
+  .links { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; }
+  .links a { background:var(--blue); color:var(--onblue); padding:4px 12px; border-radius:99px;
+             text-decoration:none; font-weight:600; font-size:.82rem; }
+  .menu { display:flex; flex-direction:column; gap:2px; margin:20px 0; text-align:left; }
+  .menu a { color:var(--ink); text-decoration:none; padding:5px 14px; border-radius:8px; }
+  .menu a:hover, .menu a.active { background:var(--card); color:var(--coral); font-weight:600; }
+  button { font:inherit; font-size:.85rem; cursor:pointer; color:var(--ink); background:var(--card);
+           border:1px solid var(--line); border-radius:99px; padding:5px 16px; }
+  main { padding:12px 40px 64px; }
+  section { scroll-margin-top:12px; }
+  a { color:var(--blue); }
+  h2 { margin:36px 0 16px; font-size:1.5rem; color:var(--coral); }
+  h2::after { content:""; display:block; width:56px; height:5px; border-radius:3px; margin-top:4px; background:var(--coral); }
+  h3 { margin:0; font-size:1.05rem; }
+  p { margin:6px 0; }
+  .meta { color:var(--muted); }
+  .entry, .box { background:var(--card); border-radius:14px; padding:18px 22px; margin-bottom:14px;
+                 border-left:5px solid var(--blue); box-shadow:0 2px 8px rgba(0,0,0,.08);
+                 transition:transform .2s, box-shadow .2s; }
+  .entry:hover, .box:hover { transform:translateY(-3px); box-shadow:0 10px 22px rgba(0,0,0,.14); }
+  .edu { border-left-color:var(--rose); }
+  .exp { border-left-color:var(--sage); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+  .grid .entry { margin:0; }
+  .head { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; }
+  .date { background:var(--mantle); border-radius:99px; padding:0 12px; font-size:.85rem; align-self:flex-start; }
+  summary { cursor:pointer; color:var(--blue); font-weight:600; font-size:.9rem; margin-top:6px; }
+  ul { margin:6px 0; padding-left:20px; }
+  @media (max-width:850px) { .layout { display:block; } aside { position:static; height:auto; }
+    .menu { flex-direction:row; flex-wrap:wrap; justify-content:center; } main { padding:8px 18px 48px; } }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+  :root { --blue:#166785; --rose:#a45b70; --coral:#a65340; }
+  :root[data-theme="dark"] { --rose:#e5a0b2; --coral:#f2a58f; }
+  :root[data-theme="dark"] aside { background-image:linear-gradient(rgba(41,44,60,.88),rgba(41,44,60,.88)),url("background.jpg"); }
+  .links a { max-width:100%; overflow-wrap:anywhere; }
+  .menu a.active { background:var(--blue); color:var(--onblue); }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline:2px solid var(--blue); outline-offset:3px; }
+  main { min-width:0; }
+  section[hidden] { display:none !important; }
+  .grid { grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr)); }
+  @media (min-width:851px) {
+    .layout { height:calc(100vh - 8px); height:calc(100dvh - 8px); }
+    aside { position:static; height:100%; }
+    main { overflow-y:auto; height:100%; }
   }
-
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font: 16px/1.6 system-ui, -apple-system, "Segoe UI",
-          Roboto, sans-serif;
-  }
-
-  header {
-    background:
-      linear-gradient(
-        rgba(230, 219, 209, .90),
-        rgba(230, 219, 209, .90)
-      ),
-      url("background.jpg") center / cover no-repeat;
-
-    background-color: var(--mantle);
-    border-top: 10px solid var(--blue);
-    border-bottom: 1px solid var(--line);
-    padding: 56px 20px 64px;
-  }
-
-  .hero {
-    max-width: 860px;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    gap: 36px;
-    flex-wrap: wrap;
-  }
-
-  .hero img {
-    width: 210px;
-    height: 210px;
-    flex-shrink: 0;
-    border-radius: 50%;
-    object-fit: cover;
-    border: 6px solid var(--card);
-    box-shadow: 0 8px 24px rgba(87, 82, 121, .2);
-  }
-
-  .hero-content {
-    flex: 1;
-    min-width: 0;
-  }
-
-  h1 {
-    color: var(--rose);
-    margin: 0;
-    font-size: 2.8rem;
-    line-height: 1.15;
-  }
-
-  .role {
-    font-size: 1.1rem;
-    margin-top: 10px;
-  }
-
-  nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 14px;
-  }
-
-  nav a {
-    background: var(--blue);
-    color: #fff;
-    padding: 6px 16px;
-    border-radius: 99px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: .9rem;
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    transition: opacity .2s ease;
-  }
-
-  nav a:hover {
-    opacity: .85;
-  }
-
-  main {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 16px 20px 64px;
-  }
-
-  a {
-    color: var(--blue);
-    text-underline-offset: 3px;
-    overflow-wrap: anywhere;
-  }
-
-  a:hover {
-    text-decoration-thickness: 2px;
-  }
-
-  a:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 4px;
-  }
-
-  h2 {
-    margin: 40px 0 16px;
-    font-size: 1.5rem;
-    color: var(--coral);
-  }
-
-  h2::after {
-    content: "";
-    display: block;
-    width: 56px;
-    height: 5px;
-    border-radius: 3px;
-    margin-top: 4px;
-    background: var(--coral);
-  }
-
-  h3 {
-    margin: 0;
-    font-size: 1.05rem;
-  }
-
-  p {
-    margin: 6px 0;
-  }
-
-  .meta {
-    color: var(--muted);
-  }
-
-  .entry,
-  .box {
-    background: var(--card);
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin-bottom: 14px;
-    border-left: 5px solid var(--blue);
-    box-shadow: 0 2px 8px rgba(87, 82, 121, .1);
-  }
-
-  .edu {
-    border-left-color: var(--rose);
-  }
-
-  .exp {
-    border-left-color: var(--sage);
-  }
-
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 4px 16px;
-  }
-
-  .date {
-    background: var(--mantle);
-    color: var(--ink);
-    border-radius: 99px;
-    padding: 2px 12px;
-    font-size: .85rem;
-    align-self: flex-start;
-  }
-
-  ul {
-    margin: 6px 0;
-    padding-left: 20px;
-  }
-
-  li {
-    margin-bottom: 4px;
-  }
-
-  @media (max-width: 600px) {
-    header {
-      padding: 36px 16px 40px;
-    }
-
-    .hero {
-      flex-direction: column;
-      justify-content: center;
-      text-align: center;
-      gap: 20px;
-    }
-
-    .hero-content {
-      width: 100%;
-    }
-
-    .hero img {
-      width: 170px;
-      height: 170px;
-    }
-
-    nav {
-      justify-content: center;
-    }
-
-    h1 {
-      font-size: 2.2rem;
-    }
-
-    main {
-      padding: 12px 16px 40px;
-    }
-
-    .entry,
-    .box {
-      padding: 16px;
-    }
-
-    .head {
-      flex-direction: column;
-      gap: 8px;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    nav a {
-      transition: none;
-    }
-  }
+  @media (max-width:850px) { aside { background-size:cover; } }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { transition:none !important; animation:none !important; } }
 </style>
 </head>
-
 <body>
-
-<!-- ==================== HEADER ==================== -->
-
-<header>
-  <div class="hero">
-
-    <img
-      src="photo.jpg"
-      alt="Portrait of Amrin Akter"
-      width="210"
-      height="210"
-    >
-
-    <div class="hero-content">
-
-      <h1>Amrin Akter</h1>
-
-      <p class="role">
-        PhD Student in Explainable AI for Medical Imaging<br>
-        PICSA Team, GIPSA-Lab, Grenoble INP – UGA, France
-      </p>
-
-      <nav aria-label="Contact and academic profiles">
-
-        <a href="mailto:amrin.akter@grenoble-inp.org">
-          amrin.akter@grenoble-inp.org
-        </a>
-
-        <a href="https://www.gipsa-lab.grenoble-inp.fr/?team=amrin-akter">
-          GIPSA-Lab Profile
-        </a>
-
-        <a href="https://github.com/amrin221b">
-          GitHub
-        </a>
-
-        <a href="https://linkedin.com/in/amrin-akter">
-          LinkedIn
-        </a>
-
-      </nav>
-
+<div class="layout">
+<aside>
+    <img src="photo.jpg" alt="Amrin Akter">
+    <h1>Amrin Akter</h1>
+    <p class="role">PhD student, Explainable AI for Medical Imaging<br>PICSA team, GIPSA-Lab, Grenoble INP, Grenoble, France</p>
+    <div class="links">
+      <a href="mailto:amrin.akter@grenoble-inp.org">amrin.akter@grenoble-inp.org</a>
+      <a href="https://www.gipsa-lab.grenoble-inp.fr/?team=amrin-akter">GIPSA-Lab profile</a>
+      <a href="https://github.com/amrin221b">GitHub</a>
+      <a href="https://linkedin.com/in/amrin-akter">LinkedIn</a>
     </div>
-  </div>
-</header>
-
+    <nav class="menu" aria-label="Website sections">
+      <a href="#about">About me</a>
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+    </nav>
+    <button id="theme" type="button" aria-pressed="false">Dark mode</button>
+</aside>
 <main>
-
-  <!-- ==================== ABOUT ME ==================== -->
-
-  <section aria-labelledby="about">
-
-    <h2 id="about">About Me</h2>
-
-    <div class="box">
-
-      <p>
-        I am a PhD student in the PICSA team at
-        <a href="https://www.gipsa-lab.grenoble-inp.fr/?team=amrin-akter">
-          GIPSA-Lab
-        </a>,
-        Grenoble INP – UGA, working on explainable artificial
-        intelligence for medical imaging. My research focuses on
-        improving and evaluating the reliability and faithfulness
-        of visual explanations for deep learning models across
-        medical imaging modalities.
-      </p>
-
-      <p>
-        Before starting my PhD, I completed a Master's degree in
-        Signal and Image Processing at Grenoble INP – Phelma
-        with an IdEx scholarship. I hold a BSc in Electronics
-        and Telecommunication Engineering from East West
-        University, Bangladesh.
-      </p>
-
-    </div>
-
+  <section id="about">
+  <h2>About me</h2>
+  <div class="box"><p>I am a PhD student in the PICSA team at <a href="https://www.gipsa-lab.grenoble-inp.fr/?team=amrin-akter">GIPSA-Lab</a>, Grenoble INP, working on explainable AI for medical imaging. I want the explanations behind a model's decisions to be reliable, on images such as chest X-rays and brain MRI. Before my PhD, I completed a Master's in Signal and Image Processing at Grenoble INP PHELMA with an IDEX scholarship. I hold a BSc in Electronics and Telecommunication Engineering from East West University, Bangladesh.</p></div>
   </section>
 
-  <!-- ==================== RESEARCH ==================== -->
-
-  <section aria-labelledby="research">
-
-    <h2 id="research">Research Interests</h2>
-
-    <div class="box">
-
-      <ul>
-        <li>Explainable AI for medical imaging</li>
-        <li>Reliability and faithfulness of visual explanations</li>
-        <li>Saliency-based interpretability</li>
-        <li>Explanation-guided learning</li>
-        <li>Uncertainty quantification and evidential deep learning</li>
-        <li>Medical image classification and segmentation</li>
-      </ul>
-
-    </div>
-
+  <section id="research">
+  <h2>Research</h2>
+  <div class="box"><p>Uncertainty quantification, Evidential Deep Learning, saliency-based interpretability, chest X-ray classification and segmentation.</p></div>
   </section>
 
-  <!-- ==================== PUBLICATIONS ==================== -->
-
-  <section aria-labelledby="publications">
-
-    <h2 id="publications">Publications</h2>
-
-    <article class="entry">
-
-      <h3>
-        Localization Gains from Explanation Regularization
-        Should Not Be Interpreted as Faithfulness Gains
-      </h3>
-
-      <p>
-        <strong>Amrin Akter</strong>,
-        Mauro Dalla Mura,
-        Diana Mateus,
-        Dawood Al Chanti
-      </p>
-
-      <p class="meta">
-        EXPLAINS 2026 — Short Position Paper
-      </p>
-
-      <p>
-        <a href="https://nantes-universite.hal.science/hal-05801773/">
-          HAL
-        </a>
-        &middot;
-        <a href="https://arxiv.org/abs/2610.26292">
-          arXiv
-        </a>
-      </p>
-
-    </article>
-
+  <section id="publications">
+  <h2>Publications</h2>
+  <div class="entry">
+    <h3>Localization Gains from Explanation Regularization Should Not Be Interpreted as Faithfulness Gains</h3>
+    <p><strong>Amrin Akter</strong>, Mauro Dalla Mura, Diana Mateus, Dawood Al Chanti</p>
+    <p class="meta">EXPLAINS 2026, short position paper</p>
+    <p><a href="https://nantes-universite.hal.science/hal-05801773/">HAL</a> &middot; <a href="https://arxiv.org/abs/2610.26292">arXiv</a></p>
+  </div>
   </section>
 
-  <!-- ==================== EDUCATION ==================== -->
-
-  <section aria-labelledby="education">
-
-    <h2 id="education">Education</h2>
-
-    <article class="entry edu">
-
-      <div class="head">
-        <h3>PhD in Explainable AI for Medical Imaging</h3>
-        <span class="date">Nov 2025 – Present</span>
-      </div>
-
-      <p class="meta">
-        GIPSA-Lab, Grenoble INP – UGA, France
-      </p>
-
-    </article>
-
-    <article class="entry edu">
-
-      <div class="head">
-        <h3>
-          Master's in Signal and Image Processing Methods
-          and Applications
-        </h3>
-        <span class="date">Sep 2023 – Sep 2025</span>
-      </div>
-
-      <p class="meta">
-        Grenoble INP – Phelma, UGA, France
-      </p>
-
-      <ul>
-        <li>Grade: 15.36/20</li>
-
-        <li>IdEx Scholarship</li>
-
-        <li>
-          Coursework: machine learning, deep learning,
-          signal and image processing, dynamic systems,
-          data science for geoscience, image analysis and
-          segmentation, computational statistics and
-          statistical learning, Bayesian methods for image
-          analysis, scientific programming, and two data
-          challenges.
-        </li>
-      </ul>
-
-    </article>
-
-    <article class="entry edu">
-
-      <div class="head">
-        <h3>
-          BSc in Electronics and Telecommunication Engineering
-        </h3>
-        <span class="date">Jan 2017 – Jan 2021</span>
-      </div>
-
-      <p class="meta">
-        East West University, Bangladesh
-      </p>
-
-      <ul>
-        <li>GPA: 3.93/4.0, <em>summa cum laude</em></li>
-        <li>Three Merit Scholarships with full tuition waivers (2018–2020)</li>
-        <li>Dean's List (four times, 2017–2020)</li>
-      </ul>
-
-    </article>
-
+  <section id="education">
+  <h2>Education</h2>
+  <div class="entry edu">
+    <div class="head"><h3>PhD in Explainable AI for Medical Imaging</h3><span class="date">Nov 2025 – Present</span></div>
+    <p class="meta">GIPSA-Lab, Grenoble INP, France</p>
+  </div>
+  <div class="entry edu">
+    <div class="head"><h3>Master in Signal and Image Processing Methods and Applications</h3><span class="date">Sep 2023 – Sep 2025</span></div>
+    <p class="meta">Grenoble INP PHELMA, France</p>
+    <ul>
+      <li>Grade: 15.36/20</li>
+      <li>IDEX Scholarship from the French Government</li>
+    </ul>
+    <details><summary>Coursework</summary><p>Machine learning, deep learning, signal and image processing, dynamic systems, data science for geoscience, image analysis and segmentation, computational statistics and statistical learning, Bayesian methods for image analysis, scientific programming, two data challenges</p></details>
+  </div>
+  <div class="entry edu">
+    <div class="head"><h3>BSc in Electronics and Telecommunication Engineering</h3><span class="date">Jan 2017 – Jan 2021</span></div>
+    <p class="meta">East West University, Bangladesh</p>
+    <ul>
+      <li>GPA: 3.93/4.0, Summa Cum Laude</li>
+      <li>Three Merit Scholarships with full tuition waiver (2018 to 2020)</li>
+      <li>Four times on the Dean's list (2017 to 2020)</li>
+    </ul>
+  </div>
   </section>
 
-  <!-- ==================== EXPERIENCE ==================== -->
-
-  <section aria-labelledby="experience">
-
-    <h2 id="experience">Experience</h2>
-
-    <article class="entry exp">
-
-      <div class="head">
-        <h3>Research Intern</h3>
-        <span class="date">Mar 2025 – Sep 2025</span>
-      </div>
-
-      <p class="meta">
-        GIPSA-Lab, Université Grenoble Alpes
-      </p>
-
-      <p>
-        Investigated the reliability of explainable AI for
-        chest X-ray interpretation, focusing on uncertainty
-        estimation, model calibration, and the evaluation
-        of saliency-based explanation methods.
-      </p>
-
-    </article>
-
-    <article class="entry exp">
-
-      <div class="head">
-        <h3>Administrative Officer</h3>
-        <span class="date">Aug 2022 – Aug 2023</span>
-      </div>
-
-      <p class="meta">
-        Raju LAW, Dhaka, Bangladesh
-      </p>
-
-      <p>
-        Facilitated communication between lawyers and clients
-        and managed administrative tasks.
-      </p>
-
-    </article>
-
-    <article class="entry exp">
-
-      <div class="head">
-        <h3>Graduate Teaching Assistant (Part-time)</h3>
-        <span class="date">Feb 2021 – Jun 2021</span>
-      </div>
-
-      <p class="meta">
-        Department of Electronics and Communication Engineering,
-        East West University
-      </p>
-
-      <p>
-        Tutored students, graded assignments and examinations,
-        and supervised laboratory classes.
-      </p>
-
-    </article>
-
-    <article class="entry exp">
-
-      <div class="head">
-        <h3>Undergraduate Teaching Assistant (Part-time)</h3>
-        <span class="date">Jan 2019 – Apr 2020</span>
-      </div>
-
-      <p class="meta">
-        Department of Mathematical and Physical Sciences,
-        East West University
-      </p>
-
-      <p>
-        Tutored students and graded assignments and examinations.
-      </p>
-
-    </article>
-
+  <section id="experience">
+  <h2>Experience</h2>
+  <div class="entry exp">
+    <div class="head"><h3>Research Intern</h3><span class="date">Mar 2025 – Sep 2025</span></div>
+    <p class="meta">GIPSA-Lab, Université Grenoble Alpes</p>
+    <details><summary>What I did</summary><p>Worked on making explainable AI more reliable for chest X-ray interpretation: uncertainty estimation, model calibration and evaluation of saliency methods.</p></details>
+  </div>
+  <div class="entry exp">
+    <div class="head"><h3>Administrative Officer</h3><span class="date">Aug 2022 – Aug 2023</span></div>
+    <p class="meta">Raju LAW, Dhaka</p>
+    <details><summary>What I did</summary><p>Helped lawyers and clients communicate and handled administrative tasks.</p></details>
+  </div>
+  <div class="entry exp">
+    <div class="head"><h3>Graduate Teaching Assistant (part-time)</h3><span class="date">Feb 2021 – Jun 2021</span></div>
+    <p class="meta">Department of Electronics and Communication Engineering, East West University</p>
+    <details><summary>What I did</summary><p>Tutored students, graded assignments and exams, and supervised lab classes.</p></details>
+  </div>
+  <div class="entry exp">
+    <div class="head"><h3>Undergraduate Teaching Assistant (part-time)</h3><span class="date">Jan 2019 – Apr 2020</span></div>
+    <p class="meta">Department of Mathematical and Physical Sciences, East West University</p>
+    <details><summary>What I did</summary><p>Tutored students and graded assignments and exams.</p></details>
+  </div>
   </section>
 
-  <!-- ==================== PROJECTS ==================== -->
-
-  <section aria-labelledby="projects">
-
-    <h2 id="projects">Projects</h2>
-
-    <article class="entry">
-
-      <h3>
-        <a href="https://github.com/amrin221b/Lab-Project">
-          Deep Learning Models for Sketch Recognition
-        </a>
-      </h3>
-
-      <p>
-        Compared convolutional neural networks (CNNs) and
-        Vision Transformers (ViTs) for hand-drawn sketch
-        recognition.
-      </p>
-
-      <p class="meta">
-        Python, TensorFlow, PyTorch, scikit-learn, OpenCV
-      </p>
-
-    </article>
-
-    <article class="entry">
-
-      <h3>
-        <a href="https://github.com/amrin221b/Data-Challenge-2024-Denoising-Thermal-Images">
-          Data Challenge: Denoising Thermal Images
-        </a>
-      </h3>
-
-      <p>
-        Performed preprocessing, denoising, analysis,
-        and non-uniformity correction of raw thermal images.
-      </p>
-
-      <p class="meta">
-        SciPy, pandas, NumPy, scikit-learn, scikit-image
-      </p>
-
-    </article>
-
-    <article class="entry">
-
-      <h3>
-        <a href="https://github.com/jExbrayat/atmo_challenge">
-          Data Challenge: Validating Air Quality Microsensor Data
-        </a>
-      </h3>
-
-      <p>
-        Investigated discrepancies between microsensor
-        measurements and nearby regulatory reference analyzers,
-        and explored validation methods for locations without
-        reference instruments.
-      </p>
-
-      <p class="meta">
-        TensorFlow, scikit-learn, Keras, Seaborn
-      </p>
-
-    </article>
-
+  <section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+  <div class="entry">
+    <h3><a href="https://github.com/amrin221b/Lab-Project">Deep learning models for sketch recognition</a></h3>
+    <p>Compared CNN and ViT models for hand-drawn sketch recognition.</p>
+    <p class="meta">Python, TensorFlow, PyTorch, scikit-learn, OpenCV</p>
+  </div>
+  <div class="entry">
+    <h3><a href="https://github.com/amrin221b/Data-Challenge-2024-Denoising-Thermal-Images.">Data challenge: denoising thermal images</a></h3>
+    <p>Preprocessing, denoising, analysis and non-uniformity correction of raw thermal images.</p>
+    <p class="meta">SciPy, pandas, NumPy, scikit-learn, scikit-image</p>
+  </div>
+  <div class="entry">
+    <h3><a href="https://github.com/jExbrayat/atmo_challenge">Data challenge: validating air quality microsensor data</a></h3>
+    <p>Studied how microsensor readings differ from nearby regulatory analyzers, and worked toward ways to validate them, including at sites with no analyzer.</p>
+    <p class="meta">TensorFlow, scikit-learn, Keras, Seaborn</p>
+  </div>
+  </div>
   </section>
 
-  <!-- ==================== SKILLS ==================== -->
-
-  <section aria-labelledby="skills">
-
-    <h2 id="skills">Skills</h2>
-
-    <div class="box">
-
-      <p>
-        <strong>Programming:</strong>
-        Python, MATLAB, SQL, Bash
-      </p>
-
-      <p>
-        <strong>Machine Learning and Deep Learning:</strong>
-        PyTorch, TensorFlow, Keras, scikit-learn
-      </p>
-
-      <p>
-        <strong>Scientific Computing and Image Processing:</strong>
-        NumPy, SciPy, pandas, OpenCV, scikit-image
-      </p>
-
-      <p>
-        <strong>Data Visualization:</strong>
-        Matplotlib, Seaborn
-      </p>
-
-      <p>
-        <strong>Scientific Writing:</strong>
-        LaTeX
-      </p>
-
-      <p>
-        <strong>Languages:</strong>
-        Bengali (native), English (C1, IELTS 7.5),
-        French (A1)
-      </p>
-
-    </div>
-
+  <section id="skills">
+  <h2>Skills</h2>
+  <div class="box">
+  <p><strong>Programming:</strong> Python (NumPy, pandas, Matplotlib, Seaborn, PyTorch, scikit-learn, OpenCV), SQL, MATLAB, LaTeX, Bash</p>
+  <p><strong>Languages:</strong> Bengali (native), English (C1, IELTS 7.5/9), French (A1)</p>
+  </div>
   </section>
-
 </main>
-
+</div>
+<script>
+  const root = document.documentElement;
+  const btn = document.getElementById('theme');
+  const main = document.querySelector('main');
+  const sections = [...main.querySelectorAll('section')];
+  const links = [...document.querySelectorAll('.menu a')];
+  function setTheme(t) {
+    root.dataset.theme = t;
+    btn.textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    btn.setAttribute('aria-pressed', String(t === 'dark'));
+  }
+  let saved;
+  try { saved = localStorage.getItem('theme'); } catch (e) {}
+  setTheme(saved === 'dark' || saved === 'light' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+  btn.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    setTheme(t);
+    try { localStorage.setItem('theme', t); } catch (e) {}
+  });
+  function showSection(id, navigate = false) {
+    const selected = sections.find(s => s.id === id) || sections[0];
+    sections.forEach(s => { s.hidden = s !== selected; });
+    links.forEach(a => {
+      const active = a.hash === '#' + selected.id;
+      a.classList.toggle('active', active);
+      if (active) a.setAttribute('aria-current', 'location');
+      else a.removeAttribute('aria-current');
+    });
+    main.scrollTop = 0;
+    if (navigate) {
+      const heading = selected.querySelector('h2');
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({preventScroll:true});
+      if (matchMedia('(max-width:850px)').matches) main.scrollIntoView({behavior:'auto'});
+    }
+  }
+  links.forEach(a => a.addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (location.hash !== a.hash) history.pushState(null, '', a.hash);
+    showSection(a.hash.slice(1), true);
+  }));
+  window.addEventListener('hashchange', () => showSection(location.hash.slice(1), true));
+  showSection(location.hash.slice(1));
+</script>
 </body>
 </html>
